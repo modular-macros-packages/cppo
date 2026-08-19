@@ -7,7 +7,7 @@ module String_map = Map.Make (String)
 type loc = position * position
 
 (* The name of a macro. *)
-type macro =
+type \#macro =
   string
 
 (* The shape of a macro.
@@ -42,7 +42,7 @@ let base = Shape []
 type bool_expr =
     [ `True
     | `False
-    | `Defined of macro
+    | `Defined of \#macro
     | `Not of bool_expr (* not *)
     | `And of (bool_expr * bool_expr) (* && *)
     | `Or of (bool_expr * bool_expr) (* || *)
@@ -82,11 +82,11 @@ type node =
     [ `Ident of (loc * string * actuals)
          (* the list [actuals] is empty if and only if no parentheses
             are used at this macro invocation site. *)
-    | `Def of (loc * macro * formals * body)
+    | `Def of (loc * \#macro * formals * body)
          (* the list [formals] is empty if and only if no parentheses
             are used at this macro definition site. *)
     | `Scope of body
-    | `Undef of (loc * macro)
+    | `Undef of (loc * \#macro)
     | `Include of (loc * string)
     | `Ext of (loc * string * string)
     | `Cond of (loc * bool_expr * node list * node list)

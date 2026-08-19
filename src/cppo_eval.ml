@@ -454,7 +454,7 @@ let check_arity loc name (formals : _ list) (actuals : _ list) =
 (* [macro_of_node node] checks that [node] is a single identifier,
    possibly surrounded with whitespace, and returns this identifier
    as well as its location. *)
-let macro_of_node (node : node) : loc * macro =
+let macro_of_node (node : node) : loc * \#macro =
   match node_is_ident node with
   | Some (loc, x) ->
       loc, x
@@ -464,7 +464,7 @@ let macro_of_node (node : node) : loc * macro =
 
 (* [fetch loc x env] checks that the macro [x] exists in [env]
    and fetches its definition.  *)
-let fetch loc (x : macro) env : entry =
+let fetch loc (x : \#macro) env : entry =
   match find_opt x env with
   | None ->
       sprintf "The macro '%s' is not defined" x
@@ -490,7 +490,7 @@ let check_shape loc expected provided =
 (* [bind_one formal (loc, actual, env) accu] binds one formal parameter
    to one actual argument, extending the environment [accu]. *)
 let bind_one (formal : formal) (loc, actual, env) accu =
-  let (x : macro), (expected : shape) = formal in
+  let (x : \#macro), (expected : shape) = formal in
   (* Analyze the shape of this formal parameter. *)
   match expected with
   | Shape [] ->
